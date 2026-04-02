@@ -1,0 +1,13 @@
+/.gradle/
+/.nb-gradle/
+/build/
+/private/
+/*.dll
+/*.dylib
+/*.so
+/.idea/
+local.properties
+**/build/
+!**/src/**/build/
+.project
+.settings
