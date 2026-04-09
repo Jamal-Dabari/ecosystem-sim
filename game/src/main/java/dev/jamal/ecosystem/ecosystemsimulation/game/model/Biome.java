@@ -9,7 +9,10 @@ public enum Biome {
   WETLAND(.5f, true),
   MOUNTAIN(.25f, true),
   WATER(0, false),
-  RIVER(0, false);
+  RIVER(0, false),
+  TROPICALRAINFOREST(1, true),
+  TROPICALSAVANNA(1, true),
+  TEMPARATEFOREST(1, true);
 
   private final boolean walkable;
   private final float fertility;
@@ -21,5 +24,9 @@ public enum Biome {
 
   public boolean isWalkable() {
     return walkable;
+  }
+
+  public float fertilityScore() {
+    return fertility;
   }
 }
