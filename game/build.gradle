@@ -17,4 +17,5 @@ dependencies {
     api libs.log4j.api
     api libs.lemur
     api libs.lemur.proto
+    implementation 'com.google.code.gson:gson:2.13.2'
 }

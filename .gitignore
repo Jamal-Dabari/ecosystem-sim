@@ -11,3 +11,7 @@ local.properties
 !**/src/**/build/
 .project
 .settings
+.classpath
+*.iml
+**/bin/
+.DS_Store
