@@ -15,3 +15,8 @@ local.properties
 *.iml
 **/bin/
 .DS_Store
+
+gradlew
+gradlew.bat
+
+gradlew/

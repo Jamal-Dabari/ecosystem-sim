@@ -1,11 +1,10 @@
-
 package dev.jamal.ecosystem.ecosystemsimulation.game.data;
 
 public enum EoStatus {
-  OPEN(),
-  CLOSED(),
-  ALL();
+    OPEN(),
+    CLOSED(),
+    ALL();
 
-  EoStatus() {
-  }
+    EoStatus() {
+    }
 }
