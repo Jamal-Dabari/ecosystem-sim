@@ -17,76 +17,75 @@ import java.util.Optional;
 
 public class EoApiClient {
 
-    private final HttpClient http;
-    private final HttpRequest request;
-    private final HttpResponse<String> resp;
+    private static EoApiClient eoApiClient = null;
+    private static HttpClient httpClient;
 
-    private final String EVENTS_URL = "https://eonet.gsfc.nasa.gov/api/v3/events";
-    private final String CATEGORIES_URL = "https://eonet.gsfc.nasa.gov/api/v3/categories";
-    private final String SOURCES_URL = "";
+    private final String EVENTS_URL = "https://eonet.gsfc.nasa.gov/api/v3/events?limit=5&status=open";
+    private final String CATEGORIES_URL = "https://eonet.gsfc.nasa.gov/api/v3/categories?";
 
-    public EoApiClient() throws IOException, InterruptedException {
-        this.http = HttpClient.newBuilder()
+    // TODO: Find Sources Url
+    //  private final String SOURCES_URL = "";
+
+    private EoApiClient() throws IOException, InterruptedException {
+
+        httpClient = HttpClient.newBuilder()
                 .version(Version.HTTP_2)
                 .followRedirects(Redirect.NORMAL)
                 .connectTimeout(Duration.ofSeconds(20))
                 .build();
 
-        this.request = HttpRequest.newBuilder().uri(URI.create("https://eonet.gsfc.nasa.gov/api/v2.1/events?status=open"))
+    }
+
+    public static synchronized EoApiClient getInstance() throws IOException, InterruptedException {
+        if (eoApiClient == null){
+            eoApiClient = new EoApiClient();
+        }
+        return eoApiClient;
+    }
+
+    // Public API Methods
+    public String getEvents() throws IOException, InterruptedException {
+        return get(EVENTS_URL);
+    }
+
+    public String getCategories() throws IOException, InterruptedException {
+        return get(CATEGORIES_URL);
+    }
+
+
+
+    // Internals
+    private static HttpRequest buildGetRequest(String url){
+        return HttpRequest.newBuilder()
+                .uri(URI.create(url))
+                .header("Accept", "application/json")
+                .timeout(Duration.ofSeconds(30))
+                .GET()
                 .build();
 
-        this.resp = http.send(request, BodyHandlers.ofString());
-        System.out.println(resp.body());
     }
 
-    public void fetch() {
-        HttpRequest request = new HttpRequest() {
-            @Override
-            public Optional<BodyPublisher> bodyPublisher() {
-                return Optional.empty();
-            }
-
-            @Override
-            public String method() {
-                return "";
-            }
-
-            @Override
-            public Optional<Duration> timeout() {
-                return Optional.empty();
-            }
-
-            @Override
-            public boolean expectContinue() {
-                return false;
-            }
-
-            @Override
-            public URI uri() {
-                return null;
-            }
-
-            @Override
-            public Optional<Version> version() {
-                return Optional.empty();
-            }
-
-            @Override
-            public HttpHeaders headers() {
-                return null;
-            }
-        };
+    private static String get(String path) throws IOException, InterruptedException {
+        HttpRequest request = buildGetRequest(path);
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        return handleResponse(response);
     }
 
-    public List<EoEvent> parseEvents(){
+    // TODO: Fill in the rest of the response codes
+    private static String handleResponse(HttpResponse<String> response) throws IOException, InterruptedException {
+        int status = response.statusCode();
 
-        return null;
+        if (status >= 200 && status < 300){
+            return response.body();
+        } else if (status == 429){
+            throw new IOException("Rate Limit Hit");
+        }
+        else {
+            throw new IOException("Unexpected Status " + status + " :" + response.body());
+        }
+
+
     }
 
-    @Override
-    public String toString() {
-
-        return "Request: " + this.request + " ,Response: " + this.resp;
-    }
 
 }

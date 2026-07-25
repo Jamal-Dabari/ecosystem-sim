@@ -1,0 +1,94 @@
+MaterialDef Strand-Inspired Terrain {
+
+    MaterialParameters {
+
+        // --- Splat textures (tile these across the terrain) ---
+        Texture2D RockTex
+        Texture2D RockNormal
+        Texture2D MudTex
+        Texture2D MudNormal
+        Texture2D GrassTex
+        Texture2D GrassNormal
+
+        // Splat mask: R = mud amount, G = grass amount, B = rock amount (unused = base rock)
+        Texture2D SplatMap
+
+        Float TexScale : 1.0
+
+        // --- Lighting ---
+        Vector3 LightDir
+        Vector3 LightColor : 1.0 1.0 1.0
+        Vector3 AmbientColor : 0.35 0.37 0.42
+
+        // --- Mood / grade ---
+        // Desaturated, cold-leaning palette is doing most of the "tone" work
+        Vector3 GradeShadowTint : 0.55 0.58 0.65
+        Vector3 GradeHighlightTint : 1.02 0.99 0.92
+        Float Desaturation : 0.35
+
+        // --- Wetness (rain / mud pooling) ---
+        Float Wetness : 0.0
+        Vector3 WetTint : 0.6 0.62 0.65
+        Float WetSpecPower : 64.0
+
+        // --- Slope-based rock blend (steep terrain shows more bare rock) ---
+        Float SlopeThreshold : 0.55
+        Float SlopeSharpness : 4.0
+
+        // --- Atmosphere ---
+        Vector3 FogColor : 0.62 0.64 0.68
+        Float FogDensity : 0.015
+        Float RimStrength : 0.25
+        Vector3 RimColor : 0.7 0.72 0.78
+
+        // Standard jME plumbing
+        Boolean UseVertexColor
+        Boolean UseMaterialColors
+        Boolean HasSplatMap
+    }
+
+    Technique {
+        VertexShader GLSL150:   Shaders/StrandTerrain/StrandTerrain.vert
+        FragmentShader GLSL150: Shaders/StrandTerrain/StrandTerrain.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+            WorldMatrix
+            NormalMatrix
+            WorldViewMatrix
+            CameraPosition
+        }
+
+        Defines {
+            HAS_SPLATMAP : HasSplatMap
+        }
+    }
+
+    Technique PreShadow {
+        VertexShader GLSL150:   Common/MatDefs/Shadow/PreShadow.vert
+        FragmentShader GLSL150: Common/MatDefs/Shadow/PreShadow.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+            WorldViewMatrix
+        }
+
+        ForcedRenderState {
+            FaceCull Front
+            DepthTest On
+            DepthWrite On
+            ColorWrite Off
+            PolyOffset 5 0
+        }
+    }
+
+    Technique PostShadow {
+        VertexShader GLSL150:   Common/MatDefs/Shadow/PostShadow.vert
+        FragmentShader GLSL150: Common/MatDefs/Shadow/PostShadow.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+            WorldViewMatrix
+        }
+    }
+}

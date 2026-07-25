@@ -12,6 +12,7 @@ log4j-core = '2.25.4'
 log4j-api = '2.25.4'
 lemur = '1.16.0'
 lemur-proto = '1.13.0'
+groovy = '5.0.7'
 
 [plugins]
 
@@ -35,3 +36,6 @@ log4j-core = { module = 'org.apache.logging.log4j:log4j-core', version.ref ='log
 log4j-api = { module = 'org.apache.logging.log4j:log4j-api', version.ref ='log4j-api' }
 lemur = { module = 'com.simsilica:lemur', version.ref ='lemur' }
 lemur-proto = { module = 'com.simsilica:lemur-proto', version.ref ='lemur-proto' }
+# Lemur's built-in "glass" style is a Groovy script, so Groovy must be on the
+# runtime classpath for BaseStyles.loadGlassStyle() to work.
+groovy-jsr223 = { module = 'org.apache.groovy:groovy-jsr223', version.ref = 'groovy' }

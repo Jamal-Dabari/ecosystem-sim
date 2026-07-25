@@ -12,6 +12,13 @@ public class DesktopLauncher {
     final EcosystemSimulation game = new EcosystemSimulation();
 
     final AppSettings appSettings = new AppSettings(true);
+    appSettings.setResolution(1000, 600);
+    appSettings.setTitle("EcoSim");
+    appSettings.setSamples(4);
+    appSettings.setGammaCorrection(true);
+//    appSettings.setFullscreen(true);
+    appSettings.setResizable(true);
+    appSettings.setUseJoysticks(true);
 
     game.setSettings(appSettings);
     game.setShowSettings(false); // Settings dialog not supported on mac

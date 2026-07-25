@@ -1,5 +1,16 @@
 package dev.jamal.ecosystem.ecosystemsimulation.game.data;
 
-public record EoCategory(long id, String title, String description, String link, EoLayer[] layers) {
 
+import java.util.List;
+
+public class EoCategory{
+    String category;
+    String title;
+    String description;
+    String link;
+    String layers;
+
+    public String getTitle() {
+        return title;
+    }
 }
