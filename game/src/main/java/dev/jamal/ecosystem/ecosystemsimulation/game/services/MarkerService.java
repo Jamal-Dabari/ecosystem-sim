@@ -8,7 +8,7 @@ import java.util.Map;
 
 
 public class MarkerService {
-    private final Map<Long, Marker> m = new HashMap<>();
+    private static final Map<Long, Marker> m = new HashMap<>();
     private long id;
 
     public void createMarker(GeoCoordinate gc){
