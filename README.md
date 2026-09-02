@@ -1,26 +1,28 @@
 # Ecosystem-Simulation
 
-This is the readme for Ecosystem-Simulation, try to keep it up to date with any information future-you will wish past-you
-remembered to write down
+# Current State
+
+Currently only marker placement and http call to Nasa Api working.
+**Very early stages of development**
+
+![Current State](./Demo-Showcase/Demo.png)
 
 ## Project set up
+
 This is a gradle project using JMonkey Engine and other java libraries
 
-# Modules : 
+# Modules :
 
 Game module `:game` : holds `build.gradle` dependencies for the game code & should hold your code.
-
 Desktop module `:desktop` : holds `build.gradle` for desktop dependencies & uses the `:game` module, this module can hold the desktop gui.
 
+# Running Game :
 
-# Running Game : 
-
-### Desktop : 
+### Desktop :
 
 ```gradle
 ./gradlew run
 ```
-
 
 # Building Game :
 
@@ -29,8 +31,6 @@ Desktop module `:desktop` : holds `build.gradle` for desktop dependencies & uses
 ```bash
     $./gradlew :desktop:copyJars
 ```
-
-
 
 ### Distribute with a JRE
 
@@ -49,10 +49,7 @@ In the command line open at the root of this project enter the following command
 Then you will find a series of zip in the build/distributions folder. These zip(s) will contain your game, all the libraries to run it and an
 OS specific JRE. (The same files will also be available unzipped in a folder, which may be useful if distributing via steampipe or similar).
 
-
 References :
-
-
 
 => Gradle DSL : https://docs.gradle.org/current/dsl/index.html
 
@@ -60,10 +57,6 @@ References :
 
 => Gradle/Groovy Udacity course by google : https://github.com/udacity/ud867/blob/master/1.11-Exercise-ConfigureFileSystemTasks/solution.gradle
 
-
 => See JMonkeyEngine Desktop Example : https://github.com/Scrappers-glitch/basic-gradle-template
 
 => See JMonkeyEngine RPI armhf Desktop Example : https://github.com/Scrappers-glitch/JmeCarPhysicsTestRPI
-
-
-
