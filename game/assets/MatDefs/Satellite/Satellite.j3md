@@ -1,0 +1,64 @@
+MaterialDef Procedural Satellite {
+
+    MaterialParameters {
+        // Sun direction, in WORLD SPACE, pointing the way the light travels
+        // (i.e. copy this straight from DirectionalLight.getDirection()).
+        Vector3 LightDirection
+        Color   LightColor      : 1.0 0.98 0.92 1.0
+
+        // Shared surface look
+        Color BaseColor        : 0.85 0.68 0.22 1.0   // gold MLI foil
+        Color AmbientColor     : 0.03 0.03 0.04 1.0
+        Float Metalness        : 0.9
+        Float Roughness        : 0.45
+        Float SpecularStrength : 1.0
+        Float RimStrength      : 0.25
+        Float FoilStrength     : 0.6
+
+        // Solar-panel path (only used when IsSolarPanel is true)
+        Boolean IsSolarPanel
+        Color   PanelColor     : 0.05 0.09 0.28 1.0
+        Color   PanelLineColor : 0.55 0.58 0.62 1.0
+        Float   PanelCellScale : 8.0
+
+        Float AlphaDiscardThreshold : 0.0
+    }
+
+    Technique Default {
+        VertexShader   GLSL150 GLSL100 : Shaders/Satellite/Satellite.vert
+        FragmentShader GLSL150 GLSL100 : Shaders/Satellite/Satellite.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+            WorldMatrix
+            NormalMatrix
+            CameraPosition
+        }
+
+        Defines {
+            SOLAR_PANEL : IsSolarPanel
+        }
+    }
+
+    Technique PreShadow {
+        VertexShader   GLSL150 GLSL100 : Common/MatDefs/Shadow/PreShadow.vert
+        FragmentShader GLSL150 GLSL100 : Common/MatDefs/Shadow/PreShadow.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+            WorldMatrix
+        }
+
+        Defines {
+            DISCARD_ALPHA : AlphaDiscardThreshold
+        }
+
+        ForcedRenderState {
+            FaceCull Off
+            DepthTest On
+            DepthWrite On
+            PolyOffset 5 0
+            ColorWrite Off
+        }
+    }
+}

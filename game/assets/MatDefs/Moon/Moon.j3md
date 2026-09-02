@@ -1,0 +1,66 @@
+MaterialDef Procedural Moon {
+
+    MaterialParameters {
+        // Sun direction, in WORLD SPACE, pointing the way the light travels
+        // (i.e. copy this straight from DirectionalLight.getDirection()).
+        Vector3 LightDirection
+        Color   LightColor      : 1.0 0.98 0.92 1.0
+
+        // Optional real texture. If UseAlbedoMap is false, the surface is
+        // fully procedural and no texture is required at all.
+        Texture2D AlbedoMap
+        Boolean   UseAlbedoMap
+
+        // Surface look
+        Color HighlandColor    : 0.75 0.73 0.70 1.0
+        Color MareColor        : 0.32 0.31 0.30 1.0
+        Color AmbientColor     : 0.02 0.02 0.03 1.0
+        Float Roughness        : 0.95
+        Float CraterScale      : 6.0
+        Float CraterStrength   : 1.0
+        Float TerrainScale     : 1.5
+        Float SurgeStrength    : 0.6
+        Float SpecularStrength : 0.03
+        Int   Octaves          : 4
+
+        Float AlphaDiscardThreshold : 0.0
+    }
+
+    Technique Default {
+        VertexShader   GLSL150 GLSL100 : Shaders/Moon/Moon.vert
+        FragmentShader GLSL150 GLSL100 : Shaders/Moon/Moon.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+            WorldMatrix
+            NormalMatrix
+            CameraPosition
+        }
+
+        Defines {
+            USE_ALBEDO_MAP : UseAlbedoMap
+        }
+    }
+
+    Technique PreShadow {
+        VertexShader   GLSL150 GLSL100 : Common/MatDefs/Shadow/PreShadow.vert
+        FragmentShader GLSL150 GLSL100 : Common/MatDefs/Shadow/PreShadow.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+            WorldMatrix
+        }
+
+        Defines {
+            DISCARD_ALPHA : AlphaDiscardThreshold
+        }
+
+        ForcedRenderState {
+            FaceCull Off
+            DepthTest On
+            DepthWrite On
+            PolyOffset 5 0
+            ColorWrite Off
+        }
+    }
+}
